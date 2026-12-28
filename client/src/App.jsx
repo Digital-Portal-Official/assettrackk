@@ -160,6 +160,8 @@ function App() {
     setAssets([]);
     setSelected(null);
     setDrawer("");
+    setModal("");
+    setPage("overview");
   }
   function openCreate() {
     setForm(initialForm);
@@ -370,10 +372,14 @@ function App() {
           <button className="nav-item" onClick={() => exportFile(`/assets/depreciation.csv${filterQuery()}`, "ledger-depreciation-summary.csv")}><FileSpreadsheet size={17} />Depreciation export</button>
           <button className="nav-item" onClick={() => setModal("scanner")}><QrCode size={17} />Scan QR tag</button>
         </nav>
-        <div className="sidebar-bottom"><div className="plan-badge"><ShieldCheck size={17} /><div><strong>Administrator</strong><small>All permissions enabled</small></div></div><div className="side-user"><div className="avatar">{session.user.email.slice(0, 1).toUpperCase()}</div><div className="user-info"><strong>{session.user.email}</strong><small>Workspace admin</small></div><IconButton title="Sign out" onClick={logout}><LogOut size={17} /></IconButton></div></div>
+        <div className="sidebar-bottom">
+          <div className="plan-badge"><ShieldCheck size={17} /><div><strong>Administrator</strong><small>All permissions enabled</small></div></div>
+          <div className="side-user"><div className="avatar">{session.user.email.slice(0, 1).toUpperCase()}</div><div className="user-info"><strong>{session.user.email}</strong><small>Workspace admin</small></div></div>
+          <button className="button secondary sidebar-signout" onClick={logout}><LogOut size={15} /><span>Sign out</span></button>
+        </div>
       </aside>
       <main className="main-area">
-        <header className="topbar"><div className="mobile-brand"><div className="brand-mark"><Box size={18} /></div><strong>Ledger</strong></div><div className="breadcrumb">Workspace <span>/</span> <strong>{title}</strong></div><div className="top-actions"><span className="sync-state"><span /> All changes saved</span><button className="button secondary top-export" onClick={() => exportFile(`/assets/export.csv${filterQuery()}`, "ledger-assets.csv")}><Download size={15} />Export</button><button className="button primary top-add" onClick={openCreate}><Plus size={16} />Add asset</button></div></header>
+        <header className="topbar"><div className="mobile-brand"><div className="brand-mark"><Box size={18} /></div><strong>Ledger</strong></div><div className="breadcrumb">Workspace <span>/</span> <strong>{title}</strong></div><div className="top-actions"><span className="sync-state"><span /> All changes saved</span><button className="button secondary top-export" onClick={() => exportFile(`/assets/export.csv${filterQuery()}`, "ledger-assets.csv")}><Download size={15} />Export</button><button className="button primary top-add" onClick={openCreate}><Plus size={16} />Add asset</button><button className="button secondary mobile-signout" onClick={logout}><LogOut size={15} /><span>Sign out</span></button></div></header>
         <section className="content">
           {fatalError && <div className="error-banner"><CircleAlert size={17} /><span>{fatalError}</span><button onClick={loadAssets}>Retry</button></div>}
           {page === "overview" && <>
