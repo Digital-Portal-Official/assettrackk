@@ -1,0 +1,17 @@
+{
+  "name": "ledger-assettrack",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c blue,green \"npm run dev --workspace=ledger-assettrack-server\" \"npm run dev --workspace=ledger-assettrack-client\"",
+    "build": "npm run build --workspace=ledger-assettrack-client",
+    "start": "npm run start --workspace=ledger-assettrack-server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
